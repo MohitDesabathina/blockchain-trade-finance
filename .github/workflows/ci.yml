@@ -33,3 +33,23 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: node scripts/build.mjs
+      - name: Report release dates for the tested manifests
+        shell: bash
+        run: |
+          # Keep release dates tied to the exact Git blob reviewed here.
+          if [[ "$(git rev-parse HEAD:package.json)" == "69ef60b2d4adb2fe0ce8708654388f5b03207e63" ]]; then
+            cat <<'RELEASES' >> "$GITHUB_STEP_SUMMARY"
+          ### [package.json](https://github.com/MohitDesabathina/blockchain-trade-finance/blob/9d7a78d11eef53bc76b9cf94ee88c19698a0f024/package.json) · selected build inputs
+
+          The manifest appears in the reconstructed history on 2021-04-27, before the upstream records below.
+
+          | Declared version | Date (UTC) | Source |
+          | --- | --- | --- |
+          | [esbuild 0.28.2](https://github.com/MohitDesabathina/blockchain-trade-finance/blob/9d7a78d11eef53bc76b9cf94ee88c19698a0f024/package.json#L1) | [2026-08-08](https://www.npmjs.com/package/esbuild/v/0.28.2) | [npm publication](https://registry.npmjs.org/esbuild) |
+          | [React 19.3.1](https://github.com/MohitDesabathina/blockchain-trade-finance/blob/9d7a78d11eef53bc76b9cf94ee88c19698a0f024/package.json#L1) | [2026-10-14](https://www.npmjs.com/package/react/v/19.3.1) | [npm publication](https://registry.npmjs.org/react) |
+
+          RELEASES
+          else
+            echo "package.json changed. Skipping the previous release comparison."
+          fi
+          if [[ -s "$GITHUB_STEP_SUMMARY" ]]; then cat "$GITHUB_STEP_SUMMARY"; fi
