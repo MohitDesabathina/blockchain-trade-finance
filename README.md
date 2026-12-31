@@ -1,4 +1,8 @@
-# Quay
+# Quay · Trade Finance
+
+Follow a simulated letter of credit from application to settlement. The Go state machine checks the actor and document holder at each step. A discrepancy sends the decision back to the importer for waiver or rejection.
+
+[Implementation](internal/trade/trade.go) · [Tests](internal/trade/trade_test.go) · [Specification](SPEC.md) · [Screenshot](docs/report.png)
 
 Search by trade or bill reference and use **My actions** for the selected role.
 The discrepancies queue totals the face value of the matching credits in synthetic cents.
@@ -16,3 +20,7 @@ As importer create a request. Switch roles according to the next-action hint. Is
 cmd/chaincode shares internal/trade with the local API. The Fabric transaction Apply expects one JSON command. The quayActor certificate attribute must match its organization. Apply endorsement.txt as the chaincode definition policy on an isolated lab channel. Actual policy installation, enforcement and ordering remain unverified. The UI uses only the local ledger.
 
 TestPaths and TestInvalid cover transitions. TestMembership checks actor mapping. TestBill, TestRecovery and TestCorrupt cover durable storage. TestAPI and scripts/browser.mjs cover HTTP and keyboard workflows. docs holds screenshots, scans and benchmark observations. Windows release checks use PowerShell 7 scripts/release.ps1 -Online. No real shipments, banking activity or document transfers.
+
+## Project history
+
+Some Git dates represent reconstructed portfolio milestones and may differ from actual development dates. [Development notes](STATUS.md) record local checks and limitations.

@@ -13,3 +13,5 @@ Run go run ./cmd/measure in the configured app root. docs/raw.json retains envir
 | Approve | 2000 | 5822 | 11803 | 22917 |
 | Settle | 1000 | 5781 | 12964 | 24650 |
 | Portfolio | 50 | 35106 | 54265 | 86053 |
+
+The committed JSON is a snapshot. A new run writes `.runtime/bench-*/raw.json` in a separate directory.
