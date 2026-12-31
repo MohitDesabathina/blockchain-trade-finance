@@ -6,7 +6,7 @@ Follow a simulated letter of credit from application to settlement. The Go state
 
 [Regression test](https://github.com/MohitDesabathina/blockchain-trade-finance/blob/22c8be00c7d1f199bd69f7ec787b58f265dd9b58/internal/trade/trade_test.go#L12) · Compare the approval path for clean documents with the waiver and rejection paths for discrepancies.
 
-> **Project history.** Published on GitHub in December 2026. The commit history includes reconstructed milestones. [Development notes](STATUS.md) explain the dates and the scope of the tests.
+> **Project history.** The [specification dated January 1, 2021](https://github.com/MohitDesabathina/blockchain-trade-finance/blob/e926cd084efbe6d6ae82080ae12caafddaf3c43e/SPEC.md#L3) discusses a 2024 acquisition. Commit dates include reconstructed milestones. Published on GitHub in December 2026. [Development notes](STATUS.md) explain the dates and the scope of the tests.
 
 Search by trade or bill reference and use **My actions** for the selected role.
 The discrepancies queue totals the face value of the matching credits in synthetic cents.
